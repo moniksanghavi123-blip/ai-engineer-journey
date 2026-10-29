@@ -16,3 +16,8 @@
 - **monkeypatch**: pytest tool that swaps something for a fake during one test.
 - **Ollama**: program that runs models locally on my Mac.
 - **pgvector**: Postgres extension for vector search (used from Week 6).
+- **Stateless**: keeps nothing between calls. The caller must resend the history.
+- **Messages / roles**: the list sent to the model. user = me, assistant = model, system = standing instructions.
+- **System prompt**: instructions in the system role that shape every answer.
+- **Context window**: maximum tokens the model can see at once (prompt + history + answer). Set in Ollama with num_ctx.
+- **num_predict**: Ollama option limiting how many tokens the model generates.
