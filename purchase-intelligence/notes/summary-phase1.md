@@ -57,3 +57,13 @@ Reads a vendor invoice and tells the restaurant owner if the numbers are wrong.
 ## Next: Phase 2 - measure accuracy
 Make a set of invoices with known-correct answers, score the AI against them,
 and get a real number ("reads 95% correctly").
+
+## Update: invoice number fallback (resolved)
+- Removing "use null instead" fixed 3 of 4 invoices. sample_no_total still
+  returned a null invoice_number even though "Invoice No: SFV-2291" was printed.
+  The prompt was A cause, not THE cause: always test every sample, not one.
+- Fix: src/fallbacks.py searches the raw text for a labelled invoice number
+  (regular expression). extract.py uses it only when the AI returns null.
+- Pattern: AI tries first -> plain code fallback -> flag if both fail.
+- Result: all 4 sample invoices correct; 19 tests pass.
+- Bug caught by my own test: first pattern missed "Inv. No." (period after Inv).

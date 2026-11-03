@@ -5,6 +5,7 @@ import ollama
 from pydantic import ValidationError
 
 from checks import check_invoice
+from fallbacks import find_invoice_number
 from schema import Invoice
 
 MODEL = "qwen3.5:4b"  # change to whichever model you have: run `ollama list`
@@ -40,7 +41,12 @@ def extract_invoice(text: str, think: bool = False) -> Invoice:
             continue
 
         try:
-            return Invoice.model_validate_json(content)
+            invoice = Invoice.model_validate_json(content)
+            if invoice.invoice_number is None:
+                found = find_invoice_number(text)
+                if found:
+                    invoice = invoice.model_copy(update={"invoice_number": found})
+            return invoice
         except ValidationError as error:
             last_problem = f"validation failed: {error.errors()[0]['msg']}"
             print(f"[attempt {attempt}/{MAX_ATTEMPTS}] {last_problem}", file=sys.stderr)
