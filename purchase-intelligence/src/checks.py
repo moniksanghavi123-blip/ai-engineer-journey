@@ -7,6 +7,9 @@ def check_invoice(invoice: Invoice) -> tuple[list[str], float]:
     """Return (flags, computed_total). Flags are human-readable problems."""
     flags = []
 
+    if not invoice.invoice_number:
+        flags.append("No invoice number found (check the source document)")
+
     # Check 1: does quantity x unit_price match each line total?
     for item in invoice.items:
         expected = round(item.quantity * item.unit_price, 2)

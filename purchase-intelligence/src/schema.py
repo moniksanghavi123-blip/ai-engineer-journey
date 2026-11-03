@@ -12,7 +12,10 @@ class LineItem(BaseModel):
 
 class Invoice(BaseModel):
     vendor: str
-    invoice_number: str | None = None
+    invoice_number: str | None = Field(
+        default=None,
+        description="The invoice number, usually labelled 'Invoice No' or 'Bill No'.",
+    )
     date: str = Field(description="The date exactly as printed on the invoice. Do not reformat it.")
     items: list[LineItem]
     grand_total: float | None = Field(

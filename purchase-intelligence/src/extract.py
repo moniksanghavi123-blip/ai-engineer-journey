@@ -12,12 +12,11 @@ MAX_ATTEMPTS = 3
 
 SYSTEM_PROMPT = (
     "You extract data from restaurant purchase invoices. "
-    "Copy values exactly as printed. Return only data present in the text. "
-    "Never guess or calculate missing values; use null instead."
+    "Return only data present in the text. Never guess missing values."
 )
 
 
-def extract_invoice(text: str) -> Invoice:
+def extract_invoice(text: str, think: bool = False) -> Invoice:
     last_problem = "unknown"
     for attempt in range(1, MAX_ATTEMPTS + 1):
         response = ollama.chat(
@@ -28,7 +27,7 @@ def extract_invoice(text: str) -> Invoice:
             ],
             format=Invoice.model_json_schema(),
             options={"temperature": 0},
-            think=False,  # don't let a reasoning model burn its output on thinking
+            think=think,  # reasoning step on/off; compare both in diagnose.py
         )
         content = response.message.content
 
