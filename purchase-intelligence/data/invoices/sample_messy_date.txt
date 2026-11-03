@@ -1,0 +1,6 @@
+Sharma Fresh Vegetables
+Invoice No: SFV-2291    Date: 14th Oct 26
+Tomato   40 kg   @ 28   = 1120
+Onion    60 kg   @ 32   = 1920
+Paneer   10 kg   @ 310  = 3100
+Total: 6140
